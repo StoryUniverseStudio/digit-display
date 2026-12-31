@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "digit-display",
+  "title": "Digit display",
+  "description": "Four adjustable seven-bar digits with two dots between them for Blender, as on clocks and ovens.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/digit-display",
+  "tags": ["clock", "digits", "display", "electronics", "led", "numbers", "seven-segment", "time"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "microwave-digits",
+      "name": "Microwave digits",
+      "offer": {"kind": "node_group", "name": "Digit display"},
+      "settings": {"Digit height": 0.0145},
+      "open": true
+    },
+    {
+      "id": "clock-radio-digits",
+      "name": "Clock radio digits",
+      "offer": {"kind": "node_group", "name": "Digit display"},
+      "settings": {"Left number": 7, "Digit height": 0.023},
+      "open": true
+    },
+    {
+      "id": "large-clock-digits",
+      "name": "Large clock digits",
+      "offer": {"kind": "node_group", "name": "Digit display"},
+      "settings": {"Digit height": 0.05},
+      "open": true
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Digit display",
+        "kind": "node_group",
+        "file": "Digit display.blend",
+        "settings": [
+          {"name": "Left number", "type": "integer", "default": 12, "min": 0, "max": 99},
+          {"name": "Right number", "type": "integer", "default": 0, "min": 0, "max": 99},
+          {"name": "First zero", "type": "boolean", "default": false, "description": "Shows 07:00 instead of 7:00"},
+          {"name": "Dots", "type": "boolean", "default": true, "description": "The two between the numbers"},
+          {"name": "On", "type": "boolean", "default": true},
+          {"name": "Digit height", "type": "number", "unit": "m", "default": 0.014, "min": 0.002, "max": 1.0},
+          {
+            "name": "Slant",
+            "type": "number",
+            "default": 0.13,
+            "min": 0.0,
+            "max": 0.4,
+            "description": "How far the top leans over, as a share of the height"
+          }
+        ],
+        "slots": ["Digits", "Unlit"],
+        "attributes": ["UVMap"]
+      },
+      {"name": "Digit display", "kind": "object", "file": "Digit display.blend"}
+    ]
+  }
+}
